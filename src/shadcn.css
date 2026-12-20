@@ -1,0 +1,48 @@
+/* Only scan opt-in components. Keep the original pages' global reset and typography. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' source(none);
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@source './components';
+@source not inline("outline");
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-card: #fff;
+  --color-card-foreground: var(--ink);
+  --color-popover: #fff;
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--green);
+  --color-primary-foreground: #fff;
+  --color-secondary: var(--gold);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--pale);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--pale);
+  --color-accent-foreground: var(--green);
+  --color-border: var(--line);
+  --color-input: #81958b;
+  --color-ring: #125cd5;
+  --color-destructive: #a03700;
+  --color-destructive-foreground: #fff;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+}
+
+:root {
+  --secondary: var(--gold);
+  --foreground: var(--ink);
+  --radius: 14px;
+}
+
+[data-slot='button'] {
+  min-height: 56px;
+  max-width: 100%;
+  white-space: normal;
+}
